@@ -1,25 +1,136 @@
-@font-face{font-family:Display;src:url(assets/display.ttf);font-style:italic;font-display:swap}
-body{margin:0;background:#351308;color:#fff6e6;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;isolation:isolate}
-body:before{content:"";position:fixed;inset:-3%;z-index:-1;background:linear-gradient(#26090098,#230300ba),url(assets/wheel.jpg) center/cover;filter:blur(1.35vw) saturate(1.35)}
-/* Keep the original emblem in colour and reverse only the lettering. */
-header{position:absolute;top:4vh;left:3vw;width:15vw;aspect-ratio:430/226}
-header:before,header:after{content:"";position:absolute;inset:0;background:url(assets/logo.jpg) 50% 43%/104.65% auto no-repeat}
-header:before{clip-path:inset(0 63.8% 0 0)}
-header:after{clip-path:inset(0 0 0 38%);filter:grayscale(1) invert(1) contrast(1.8);mix-blend-mode:screen}
-main{font-size:min(8.5vw,16svh);padding:1.25em 0 1em}
-h1{font:italic 1em/.86 Display,serif;letter-spacing:-.032em;margin:0;padding-right:.06em;-webkit-text-stroke:.021em;transform:skewX(-6deg)}
-p{font: .325em/1.25 Georgia,serif;margin:.85em 0 1.1em}
-nav{display:flex;justify-content:center;gap:.46em}
-a{display:grid;place-items:center;width:max(44px,.66em);height:max(44px,.66em);aspect-ratio:1;box-sizing:border-box;border:max(1.5px,.025em) solid;border-radius:50%;color:inherit;transition:background-color .25s,color .25s}
-svg{height:58%;width:58%;fill:currentColor}
-a:hover,a:focus-visible{background:#fff6e6;color:#351308;border-color:#fff6e6}
-@media(max-aspect-ratio:1/1){
-body:before{background-position:21% center;filter:blur(2.8vw) saturate(1.35)}
-header{width:34vw;left:5vw;top:2svh}
-main{font-size:15.8vw;padding-top:1.65em}
-p{font-size:.33em}
+@font-face {
+  font-family: Display;
+  src: url(assets/display.ttf);
+  font-style: italic;
+  font-display: swap;
 }
-@media(prefers-reduced-motion:no-preference){
-main{animation:appear .55s ease-out}
-@keyframes appear{from{opacity:0;transform:translateY(6px)}}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: #351507;
+  color: #fff6e6;
+  font-family: "Times New Roman", serif;
+  text-shadow: 0 2px 8px #200800a8;
+  isolation: isolate;
+}
+.art, body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+.art {
+  background: url(assets/wheel.jpg) center / cover;
+  filter: saturate(1.35) contrast(1.08);
+}
+body::after {
+  background: radial-gradient(ellipse 44% 51% at 54% 58%, #351200ef 8%, #381300c9 46%, transparent 100%),
+    linear-gradient(#200700ad, #4b160042 25%, #40100038 78%, #21080099);
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  padding: 1.8vw 2.1vw 0;
+  font-size: clamp(14px, 1.65vw, 30px);
+  font-variant-numeric: tabular-nums;
+}
+.logo { position: relative; width: 13.4vw; aspect-ratio: 430/226; }
+/* Keep the original emblem in colour and reverse only the lettering. */
+main {
+  align-self: center;
+  text-align: center;
+  margin-left: 0;
+  font-size: min(6.65vw, 10.9svh);
+  padding: .32em 0;
+}
+h1 { margin: 0; font: inherit; letter-spacing: -.028em; line-height: .99; }
+em { font: italic 1.05em/1 Display, serif; display: inline-block; transform: skewX(-6deg); }
+#countdown:not([hidden]) {
+  display: flex;
+  justify-content: center;
+  margin: .28em auto .34em;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#countdown span {
+  position: relative;
+  width: 8.7em;
+  text-transform: uppercase;
+  font-size: max(10px,.20em);
+  letter-spacing: .32em;
+  text-indent: .32em;
+}
+b {
+  display: block;
+  font-size: 4.2em;
+  line-height: 1.1;
+  font-weight: 300;
+  letter-spacing: .025em;
+  text-indent: 0;
+  margin-bottom: .08em;
+}
+#countdown span + span::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 1.5em;
+  width: .32em; height: .32em;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 1.26em;
+}
+p { font-size: max(17px,.38em); margin: 0; line-height: 1.2; letter-spacing: -.015em; }
+nav { display: flex; justify-content: center; gap: .35em; margin-top: .24em; }
+a { display: grid; place-items: center; width: max(44px,.58em); aspect-ratio: 1; color: inherit; transition: transform .2s; }
+svg { width: max(24px,.45em); fill: currentColor; }
+a:hover, a:focus-visible { transform: translateY(-3px); }
+footer { font-style: italic; font-size: clamp(15px,1.55vw,30px); padding: 0 2.1vw 2vw; }
+@media (max-aspect-ratio: 1/1) {
+  .art {
+    background-position: 15% top;
+    background-size: auto max(124svh, 245vw);
+    top: 5%;
+    mask-image: linear-gradient(transparent, black 12%);
+    -webkit-mask-image: linear-gradient(transparent, black 12%);
+  }
+  body::after { background: linear-gradient(#20070075, #39130018 35%, #391300cd 54%, #321000f7 78%, #200900e8); }
+  header { padding: 6vw 5vw 0; font-size: 4.4vw; }
+  .logo { width: 37vw; }
+  main { margin: 0; align-self: end; font-size: 10.65vw; padding: 8vw 0 6vw; }
+  #countdown:not([hidden]) { margin: .48em 0; }
+  #countdown span { font-size: 2.95vw; width: 9.1em; }
+  p { font-size: 5.35vw; }
+  nav { margin-top: .4em; gap: .33em; }
+  a { width: max(44px, 11vw); }
+  svg { width: 7vw; }
+  footer { padding: 0 5vw 6vw; font-size: 4.8vw; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .art { animation: drift 32s ease-in-out infinite alternate; }
+  main > * { animation: appear .65s backwards; }
+  #countdown { animation-delay: .12s; }
+  p { animation-delay: .22s; }
+  nav { animation-delay: .32s; }
+  @keyframes drift { to { transform: scale(1.025); } }
+  @keyframes appear { from { opacity: 0; transform: translateY(6px); } }
+}
+.logo:before,.logo:after{content:"";position:absolute;inset:0;background:url(assets/logo.jpg) 50% 43%/104.65% auto no-repeat}
+.logo:before{clip-path:inset(0 63.8% 0 0)}
+.logo:after{clip-path:inset(0 0 0 38%);filter:grayscale(1) invert(1) contrast(1.8);mix-blend-mode:screen}
+@media (min-aspect-ratio: 1.01) {
+  main { padding: .82em 0 0; }
+  .art { inset: -1% -2% -1% -1%; background-position: center top; }
+  body::after { background-color: #50150018; }
+  h1 { transform: scaleX(1.12); }
+  main { margin-right: 5%; margin-left: 13%; }
+  footer::before { content: ""; position: fixed; inset: 0; z-index: -1; background: radial-gradient(ellipse 22% 22% at 0 100%, #230900 56%, transparent); }
+}
+@media (min-aspect-ratio: 19/10) {
+  main { padding: 0; font-size: 9.3svh; }
+  header { padding-top: 2svh; }
+  .logo { width: 23svh; }
+  footer { padding-bottom: 2svh; }
 }
