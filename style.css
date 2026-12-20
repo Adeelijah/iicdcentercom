@@ -30,7 +30,6 @@ body::after {
   background: radial-gradient(ellipse 52% 58% at 50% 50%, #351200ef 8%, #381300c9 46%, transparent 100%),
     linear-gradient(#200700ad, #4b160042 25%, #40100038 78%, #21080099);
 }
-header { display: none; }
 main {
   align-self: center;
   text-align: center;
@@ -86,9 +85,8 @@ a:hover, a:focus-visible { transform: translateY(-3px); }
     mask-image: linear-gradient(transparent, black 12%);
     -webkit-mask-image: linear-gradient(transparent, black 12%);
   }
-  body::after { background: linear-gradient(#20070075, #39130018 35%, #391300cd 54%, #321000f7 78%, #200900e8); }
-  header { display: block; position: absolute; right: 0; padding: 6vw 5vw 0; font-size: 4.4vw; }
-  main { margin: 0; align-self: end; font-size: 10.65vw; padding: 8vw 0 14vw; }
+  body::after { background: linear-gradient(#20070075, #39130055 20%, #321000cf 34%, #321000eb 65%, #20090096); }
+  main { margin: 0; align-self: center; font-size: 10.65vw; padding: 5vw 0; }
   #countdown:not([hidden]) { margin: .48em 0; }
   #countdown span { font-size: 2.6vw; width: 9em; letter-spacing: .16em; }
   p { font-size: 5.35vw; }

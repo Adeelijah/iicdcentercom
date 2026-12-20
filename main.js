@@ -7,17 +7,10 @@ for (const link of document.querySelectorAll('nav a[target="_blank"]')) {
 
 const countdown = document.querySelector('#countdown');
 const digits = countdown.querySelectorAll('b');
-const clock = document.querySelector('#clock');
 const deadline = Date.parse(document.querySelector('#return time').dateTime);
-const abuja = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Africa/Lagos', hourCycle: 'h23',
-  hour: '2-digit', minute: '2-digit', second: '2-digit'
-});
 
 function updateTime() {
   const now = Date.now();
-  clock.textContent = abuja.format(now) + ' WAT';
-  clock.dateTime = new Date(now).toISOString();
   const left = Math.ceil((deadline - now) / 1000);
   countdown.hidden = left <= 0;
   document.querySelector('#return').hidden = left <= 0;
