@@ -85,7 +85,7 @@ a:hover, a:focus-visible { transform: translateY(-3px); }
     mask-image: linear-gradient(transparent, black 12%);
     -webkit-mask-image: linear-gradient(transparent, black 12%);
   }
-  body::after { background: linear-gradient(#20070075, #39130055 20%, #321000cf 34%, #321000eb 65%, #20090096); }
+  body::after { background: linear-gradient(#321000a8, #321000cf 7%, #321000cf 34%, #321000eb 65%, #321000db 93%, #321000af); }
   main { margin: 0; align-self: center; font-size: 10.65vw; padding: 5vw 0; }
   #countdown:not([hidden]) { margin: .48em 0; }
   #countdown span { font-size: 2.6vw; width: 9em; letter-spacing: .16em; }
