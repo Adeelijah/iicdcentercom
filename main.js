@@ -18,12 +18,12 @@ function updateTime() {
   const now = Date.now();
   clock.textContent = abuja.format(now) + ' WAT';
   clock.dateTime = new Date(now).toISOString();
-  const left = Math.ceil((deadline - now) / 60000);
+  const left = Math.ceil((deadline - now) / 1000);
   countdown.hidden = left <= 0;
   document.querySelector('#return').hidden = left <= 0;
   if (left <= 0) return;
 
-  const units = [Math.floor(left / 1440), Math.floor(left / 60) % 24, left % 60];
+  const units = [Math.floor(left / 86400), Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60];
   units.forEach((value, i) => {
     const next = String(value).padStart(2, '0');
     if (digits[i].textContent === next) return;
